@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MindMudra</title>
+<style>
+:root{--bg:#f4f5fc;--card:#fff;--ink:#1d2547;--mute:#6a7190;--line:#e2e5f3;--ind:#3a4a8a;--ind2:#2c3a73;--tint:#e8ecfa;--grn:#e3f4ec;--grnk:#1f7a53;--warn:#fdf1d9;--wk:#8a5a00;
+--d:#8b5cf6;--t:#2f80ed;--a:#22a35a;--b:#f5a524;--g:#ec4899;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162b;--card:#1b2140;--ink:#e8ebfa;--mute:#9aa2c8;--line:#2b3360;--ind:#7f90e8;--ind2:#6a7bd6;--tint:#242c55;--grn:#17352a;--grnk:#6fd3a3;--warn:#3a2f12;--wk:#f0c36a}}
+:root[data-theme="dark"]{--bg:#12162b;--card:#1b2140;--ink:#e8ebfa;--mute:#9aa2c8;--line:#2b3360;--ind:#7f90e8;--ind2:#6a7bd6;--tint:#242c55;--grn:#17352a;--grnk:#6fd3a3;--warn:#3a2f12;--wk:#f0c36a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;font-weight:500;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:1.6rem}h3{font-size:1.1rem}
+p{margin:0 0 .8em}.mute{color:var(--mute)}.sm{font-size:.88rem}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.btn{background:var(--ind2);color:#fff;border:0;border-radius:999px;padding:.75em 1.6em;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ind);border:1.5px solid var(--ind)}
+.btn.red{background:#d9453d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;box-shadow:0 2px 10px rgba(40,50,110,.06)}
+.grid{display:grid;gap:1rem}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+#app{display:flex;min-height:100vh}
+nav.side{width:220px;padding:1.4rem 1rem;border-right:1px solid var(--line);background:var(--card);position:sticky;top:0;height:100vh;flex:none}
+nav.side .logo{font:600 1.3rem Georgia,serif;margin-bottom:1.5rem;color:var(--ind)}
+nav a{display:flex;gap:.6rem;align-items:center;padding:.65rem .8rem;border-radius:12px;color:var(--mute);text-decoration:none;min-height:44px}
+nav a[aria-current=page]{background:var(--tint);color:var(--ind);font-weight:600}
+main{flex:1;min-width:0;padding:1.5rem clamp(1rem,4vw,2.5rem) 2rem;max-width:1000px}
+.banner{background:var(--warn);color:var(--wk);border-radius:12px;padding:.7rem 1rem;font-size:.9rem;margin-bottom:1rem}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;background:linear-gradient(180deg,#f3d9d2 0%,#cbd2ee 45%,#9aa9cf 100%);color:#1d2547}
+.hero .btn{min-width:240px}
+.chip{display:inline-block;background:var(--grn);color:var(--grnk);border-radius:999px;padding:.15em .8em;font-size:.82rem}
+.mrow{display:flex;gap:1rem;align-items:center;cursor:pointer;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem}
+.mrow svg{flex:none;background:var(--tint);border-radius:12px}
+.timer{display:grid;place-items:center;margin:1rem 0}
+.ring{position:relative;width:min(70vw,280px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.breath{width:46%;aspect-ratio:1;border-radius:50%;background:var(--tint);border:2px solid var(--ind);transition:transform 4s ease-in-out;position:absolute}
+@media (prefers-reduced-motion:reduce){.breath{transition:none}}
+.time{position:relative;font:500 2.4rem Georgia,serif}
+.ctrls{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.legend{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.85rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.35em}
+input[type=search]{width:100%;padding:.75em 1em;border-radius:999px;border:1px solid var(--line);background:var(--card);margin-bottom:1rem}
+ol.steps{padding-left:1.2rem}ol.steps li{margin-bottom:.4rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.4em 1.1em;cursor:pointer;min-height:40px}
+.pill[aria-pressed=true]{background:var(--ind2);color:#fff;border-color:var(--ind2)}
+.stat{font:500 2rem Georgia,serif;color:var(--ind)}
+.wrap{max-width:100%;overflow-x:auto}
+@media (max-width:760px){
+ nav.side{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;display:flex;justify-content:space-around;padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);z-index:5}
+ nav.side .logo{display:none}
+ nav a{flex-direction:column;gap:0;font-size:.72rem;padding:.4rem .5rem}
+ main{padding-bottom:6rem}
+ #app{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const MUDRAS=[
+{id:"gyan",n:"Gyan Mudra",tag:"Focus · Calm",d:"A classic seated gesture of knowledge. Traditionally used to settle the mind before meditation.",ctx:"Found across Hindu and Buddhist iconography as a gesture of wisdom.",steps:["Sit comfortably with your back straight.","Touch the tip of your index finger to your thumb.","Keep the other three fingers relaxed and extended.","Rest hands on your knees, palms up or down.","Close your eyes and breathe normally."],min:"10–15 min",easy:"Hold for 3 minutes with eyes open."},
+{id:"prana",n:"Prana Mudra",tag:"Energy · Vitality",d:"A gesture traditionally linked with vitality and the flow of breath-energy (prana).",ctx:"Described in yoga texts as an energising seated practice.",steps:["Sit tall and relax your shoulders.","Bring the tips of your ring and little fingers to your thumb tip.","Extend the index and middle fingers gently.","Rest hands on your knees.","Breathe slowly through the nose."],min:"5–10 min",easy:"Practise for 3 minutes while seated on a chair."},
+{id:"samana",n:"Samana Mudra",tag:"Balance · Grounding",d:"A balancing gesture used in some traditions to encourage steadiness.",ctx:"Often taught in breath-focused sessions.",steps:["Sit comfortably with a long spine.","Touch the tips of the index and middle fingers of one hand to the thumb.","Match with the other hand.","Rest hands at the lap.","Follow your natural breath."],min:"5–10 min",easy:"Hold for 3 minutes, one hand at a time."},
+{id:"hakini",n:"Hakini Mudra",tag:"Concentration",d:"A gesture where fingertips of both hands touch, traditionally used to support concentration.",ctx:"Associated with focus practices in yoga traditions.",steps:["Sit upright and relax your face.","Bring both hands in front of the chest.","Touch the matching fingertips together.","Keep the palms apart, forming a gentle dome.","Breathe evenly with eyes closed."],min:"5–10 min",easy:"Practise for 2 minutes with eyes softly open."},
+{id:"apana",n:"Apana Mudra",tag:"Grounding · Release",d:"A grounding gesture traditionally practised to feel settled and let go of tension.",ctx:"Taught as a downward-moving, grounding practice.",steps:["Sit comfortably and relax your jaw.","Touch the tips of the middle and ring fingers to the thumb.","Keep the index and little fingers extended gently.","Rest hands on the knees.","Exhale slowly, letting the shoulders drop."],min:"10–15 min",easy:"Hold for 3 minutes with slow exhales."}];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=store.get("mm_saved",[]),sessions=store.get("mm_sessions",[]);
+const ico={home:"⌂",eeg:"∿",mudras:"✋",practice:"◯",progress:"▥"};
+const NAV=[["home","Home"],["eeg","EEG"],["mudras","Mudras"],["practice","Practice"],["progress","Progress"]];
+function handSvg(s=64){return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9" fill="none" stroke="#3a4a8a" stroke-width="2.5"/><path d="M32 23c-2-9-8-12-11-9M32 23c3-9 9-11 12-8M23 38c-9 2-12 8-9 12M41 38c9 2 12 8 9 12M32 41v9" fill="none" stroke="#3a4a8a" stroke-width="2.5" stroke-linecap="round"/></svg>`}
+function route(){const h=(location.hash||"#landing").slice(1).split("-");return{v:h[0],id:h.slice(1).join("-")}}
+function render(){
+ const r=route();window.scrollTo(0,0);
+ if(r.v==="landing"){$("#root").innerHTML=`<section class="hero"><div><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="6" fill="#2c3a73"/><path d="M32 22c-8 0-12 8-12 14l-8 8h40l-8-8c0-6-4-14-12-14z" fill="#2c3a73"/></svg>
+ <h1>MindMudra</h1><p>Balance Your Mind • Awaken Your Prana</p><p style="max-width:34ch;margin:1rem auto 2rem">Traditional mudra practice with guided breathing, plus a space to explore brainwave charts.</p>
+ <p><button class="btn" onclick="location.hash='#home'">Get Started</button></p><p class="sm">MindMudra is for wellness and relaxation. It is not a medical device or a diagnostic tool.</p></div></section>`;return}
+ const body={home,eeg,mudras,mudra,practice,progress}[r.v]||home;
+ $("#root").innerHTML=`<div id="app"><nav class="side" aria-label="Main"><div class="logo">MindMudra</div>${NAV.map(([k,l])=>`<a href="#${k}" ${(r.v===k||(r.v==="mudra"&&k==="mudras"))?'aria-current="page"':''}><span aria-hidden="true">${ico[k]}</span>${l}</a>`).join("")}</nav><main id="main">${body(r)}</main></div>`;
+ if(r.v==="practice")initPractice(r.id);
+}
+function stats(){const mins=Math.round(sessions.reduce((a,s)=>a+s.sec,0)/60);const days=new Set(sessions.map(s=>s.date));let streak=0,d=new Date();if(!days.has(d.toISOString().slice(0,10)))d.setDate(d.getDate()-1);while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}return{mins,count:sessions.length,streak}}
+function home(){const s=stats();const day=MUDRAS[new Date().getDate()%MUDRAS.length];
+ return `<h2>Welcome back</h2><p class="mute">Your mind matters. A few quiet minutes count.</p>
+ <div class="grid g2"><div class="card"><h3>Your practice</h3><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="stat">${s.count}</div><span class="sm mute">sessions</span></div><div><div class="stat">${s.mins}</div><span class="sm mute">minutes</span></div><div><div class="stat">${s.streak}</div><span class="sm mute">day streak</span></div></div>${s.count?"":'<p class="sm mute" style="margin-top:.8rem">No sessions yet. Complete one and your stats appear here.</p>'}</div>
+ <div class="card"><h3>Suggested today: ${day.n}</h3><p class="sm">${day.d}</p><p><button class="btn" onclick="location.hash='#practice-${day.id}'">Start practice</button></p></div></div>
+ <h3 style="margin-top:1.5rem">Quick access</h3><div class="grid g2"><a class="card" href="#eeg" style="text-decoration:none;color:inherit"><b>EEG Analysis</b><p class="sm mute">Explore brainwave charts (demo data).</p></a><a class="card" href="#mudras" style="text-decoration:none;color:inherit"><b>Learn Mudras</b><p class="sm mute">${MUDRAS.length} traditional mudras to explore.</p></a></div>`}
+function wave(seed,amp,freq){let p="";for(let i=0;i<=120;i++){const y=20+amp*Math.sin(i*freq+seed)+amp*.4*Math.sin(i*freq*2.7+seed*2);p+=(i?"L":"M")+(i*5)+" "+y.toFixed(1)}return p}
+function eeg(){const B=[["Delta","--d",4,.25,.16,"12%"],["Theta","--t",6,.3,.3,"18%"],["Alpha","--a",8,.4,.22,"32%"],["Beta","--b",5,.7,.12,"28%"],["Gamma","--g",3,1,.2,"10%"]];
+ return `<h2>EEG brainwave view</h2><div class="banner" role="note"><b>Simulated demo data.</b> These waves are generated by the app, not measured from you or any device. Uploads (EDF) and device adapters are not connected yet.</div>
+ <div class="card"><h3>Demo brainwave profile</h3><div class="wrap"><svg viewBox="0 0 600 ${B.length*44}" width="100%" role="img" aria-label="Simulated demo waves for Delta, Theta, Alpha, Beta and Gamma bands. Not real measurements.">${B.map((b,i)=>`<g transform="translate(0 ${i*44})"><path d="${wave(i*2,b[2],b[3]*1.3)}" fill="none" stroke="var(${b[1]})" stroke-width="2"/></g>`).join("")}</svg></div>
+ <div class="legend">${B.map(b=>`<span><i class="dot" style="background:var(${b[1]})"></i>${b[0]} ${b[5]}</span>`).join("")}</div><p class="sm mute" style="margin-top:.6rem">Percentages are sample values for layout purposes.</p></div>
+ <div class="card" style="margin-top:1rem"><h3>What EEG bands can and can't tell you</h3><p class="sm">Band activity on its own cannot reliably indicate stress, emotion, intelligence or mental health. MindMudra does not label your state from EEG data and does not claim mudras change brainwaves. If you have health concerns, speak to a qualified professional.</p></div>`}
+function mudras(){return `<h2>Mudra library</h2><label class="sm mute" for="q">Search mudras</label><input id="q" type="search" placeholder="Try focus or grounding" oninput="filt(this.value)"><div id="ml" class="grid">${list(MUDRAS)}</div>`}
+function list(a){return a.length?a.map(m=>`<button class="mrow" onclick="location.hash='#mudra-${m.id}'">${handSvg(56)}<span><b>${m.n}</b><br><span class="sm mute">${m.tag}</span></span></button>`).join(""):'<p class="mute">No mudras match that search. Try a different word.</p>'}
+function filt(v){v=v.toLowerCase();$("#ml").innerHTML=list(MUDRAS.filter(m=>(m.n+m.tag+m.d).toLowerCase().includes(v)))}
+function mudra(r){const m=MUDRAS.find(x=>x.id===r.id);if(!m)return mudras();const sv=saved.includes(m.id);
+ return `<p><a href="#mudras">Back to library</a></p><div class="card"><div style="display:flex;gap:1rem;align-items:center">${handSvg(80)}<div><h2 style="margin:0">${m.n}</h2><span class="chip">${m.tag}</span></div></div><p style="margin-top:1rem">${m.d}</p><p class="sm mute">${m.ctx}</p><h3>How to do it</h3><ol class="steps">${m.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p class="sm"><b>Suggested duration:</b> ${m.min}. <b>Beginner option:</b> ${m.easy}</p><p class="sm mute">Traditional practice for relaxation and focus. It is not a treatment for any condition.</p>
+ <div class="ctrls" style="justify-content:flex-start"><button class="btn" onclick="location.hash='#practice-${m.id}'">Start practice</button><button class="btn ghost" aria-pressed="${sv}" onclick="toggleSave('${m.id}')">${sv?"Saved":"Save mudra"}</button></div></div>`}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set("mm_saved",saved);render()}
+let P=null;
+function practice(r){const m=MUDRAS.find(x=>x.id===r.id)||MUDRAS[0];
+ return `<h2>Guided practice</h2><div id="setup"><p class="mute">Choose a mudra and a length.</p><div class="pills" role="group" aria-label="Mudra">${MUDRAS.map(x=>`<button class="pill" aria-pressed="${x.id===m.id}" data-m="${x.id}">${x.n.replace(" Mudra","")}</button>`).join("")}</div><div class="pills" role="group" aria-label="Duration">${[1,5,10,15].map(x=>`<button class="pill" aria-pressed="${x===5}" data-d="${x}">${x} min</button>`).join("")}</div></div>
+ <div class="timer"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="var(--ind)" stroke-width="4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg><div class="c"><div class="breath" id="br"></div><div><div class="time" id="tm" role="timer">05:00</div><div class="sm mute" id="cue">Ready</div></div></div></div></div>
+ <div class="ctrls"><button class="btn" id="go">Start</button><button class="btn ghost" id="rs">Reset</button><button class="btn red" id="end">End session</button></div><div id="done" aria-live="polite" style="margin-top:1rem"></div>
+ <p class="sm mute" style="text-align:center;margin-top:1rem">Breathe in for 4 seconds, out for 6. Keep it gentle. Stop if you feel dizzy.</p>`}
+function initPractice(id){
+ P={m:(MUDRAS.find(x=>x.id===id)||MUDRAS[0]).id,dur:300,acc:0,t0:null,tick:null};
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ const el=()=>P.acc+(P.t0?(Date.now()-P.t0)/1000:0);
+ const paint=()=>{const e=el(),left=Math.max(0,Math.ceil(P.dur-e));$("#tm").textContent=fmt(left);$("#arc").style.strokeDashoffset=289*(e/P.dur);
+  if(P.t0){const ph=e%10,inh=ph<4;$("#cue").textContent=inh?"Breathe in":"Breathe out";$("#br").style.transform=inh?"scale(1.5)":"scale(1)"}
+  if(e>=P.dur)finish(true)};
+ const stop=()=>{if(P.t0){P.acc+=(Date.now()-P.t0)/1000;P.t0=null}clearInterval(P.tick)};
+ function finish(full){stop();const sec=Math.round(P.acc);if(sec<5){$("#done").innerHTML='<div class="card">Session ended before 5 seconds, so it was not saved.</div>';return}
+  sessions.push({m:P.m,sec,date:new Date().toISOString().slice(0,10),full});store.set("mm_sessions",sessions);
+  $("#done").innerHTML=`<div class="card"><h3>${full?"Session complete":"Session saved"}</h3><p>You practised for ${Math.floor(sec/60)} min ${sec%60} s. Only the time you actually practised was recorded.</p><a href="#progress">See your progress</a></div>`;$("#cue").textContent="Done";P.acc=0;$("#go").textContent="Start"}
+ const pick=(a,fn)=>document.querySelectorAll(`[${a}]`).forEach(b=>b.onclick=()=>{if(P.t0||P.acc)return;document.querySelectorAll(`[${a}]`).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");fn(b.getAttribute(a));paint()});
+ pick("data-m",v=>P.m=v);pick("data-d",v=>{P.dur=v*60;});
+ $("#go").onclick=()=>{if(P.t0){stop();$("#go").textContent="Resume";$("#cue").textContent="Paused"}else{$("#done").innerHTML="";P.t0=Date.now();$("#go").textContent="Pause";P.tick=setInterval(paint,250)}};
+ $("#rs").onclick=()=>{stop();P.acc=0;$("#go").textContent="Start";$("#cue").textContent="Ready";$("#br").style.transform="scale(1)";$("#done").innerHTML="";paint()};
+ $("#end").onclick=()=>finish(false);
+ paint();
+}
+function progress(){const s=stats();const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const k=d.toISOString().slice(0,10);return{l:d.toLocaleDateString("en",{weekday:"short"}),m:Math.round(sessions.filter(x=>x.date===k).reduce((a,x)=>a+x.sec,0)/60*10)/10}});const mx=Math.max(1,...days.map(d=>d.m));
+ return `<h2>Your progress</h2><p class="mute">Practice activity from sessions you completed here. This is not EEG data.</p>
+ <div class="grid g2"><div class="card"><div class="stat">${s.mins}</div><span class="sm mute">total minutes</span></div><div class="card"><div class="stat">${s.streak}</div><span class="sm mute">day streak</span></div></div>
+ <div class="card" style="margin-top:1rem"><h3>Last 7 days (minutes)</h3><svg viewBox="0 0 350 140" width="100%" role="img" aria-label="Minutes practised per day over the last 7 days: ${days.map(d=>d.l+" "+d.m).join(", ")}">${days.map((d,i)=>`<rect x="${i*50+10}" y="${110-d.m/mx*100}" width="30" height="${d.m/mx*100}" rx="6" fill="var(--ind)"/><text x="${i*50+25}" y="130" text-anchor="middle" font-size="11" fill="var(--mute)">${d.l}</text>`).join("")}</svg>${s.count?"":'<p class="sm mute">Nothing logged yet. Finish a practice to see your week.</p>'}</div>
+ <div class="card" style="margin-top:1rem"><h3>Saved mudras</h3>${saved.length?saved.map(id=>MUDRAS.find(m=>m.id===id)).map(m=>`<p><a href="#mudra-${m.id}">${m.n}</a></p>`).join(""):'<p class="sm mute">Save a mudra from its page and it shows up here.</p>'}</div>`}
+addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
